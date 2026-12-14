@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { Providers } from "@/providers/providers";
 import Navbar from "@/components/Navbar";
@@ -38,6 +39,7 @@ export default function RootLayout({
           <div className="pt-[66px] min-h-[80vh]">{children}</div>
           <Footer />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 import { collection, addDoc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 
-export default async function startCheckout(priceId: string) {
+export default async function startCheckout(priceId: string): Promise<string> {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("You must be logged in to checkout");
@@ -22,17 +22,40 @@ export default async function startCheckout(priceId: string) {
     cancel_url: window.location.href,
   });
 
-  // Listen for the session URL
-  onSnapshot(docRef, (snap) => {
-    const data = snap.data();
-    if (!data) return;
+  return new Promise<string>((resolve, reject) => {
+    let unsubscribe = () => {};
+    let settled = false;
+    const finish = (callback: () => void) => {
+      if (settled) return;
+      settled = true;
+      callback();
+      unsubscribe();
+    };
 
-    if (data.error) {
-      alert(`An error occurred: ${data.error.message}`);
-    }
+    unsubscribe = onSnapshot(
+      docRef,
+      (snap) => {
+        const data = snap.data();
+        if (!data) return;
 
-    if (data.url) {
-      window.location.assign(data.url);
-    }
+        if (data.error) {
+          finish(() =>
+            reject(
+              new Error(
+                data.error.message ?? "Unable to create a Stripe checkout session."
+              )
+            )
+          );
+          return;
+        }
+
+        if (typeof data.url === "string") {
+          finish(() => resolve(data.url));
+        }
+      },
+      (error) => finish(() => reject(error))
+    );
+
+    if (settled) unsubscribe();
   });
 }

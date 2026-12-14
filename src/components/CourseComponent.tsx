@@ -80,10 +80,15 @@ export default function CourseComponent() {
     if (user) {
       try {
         setLoadingCheckoutBtn(true);
-        await startCheckout(courseData?.priceId as string);
+        const checkoutUrl = await startCheckout(courseData?.priceId as string);
+        window.location.assign(checkoutUrl);
       } catch (error) {
-        console.log(`An error occurred: ${error}`);
-      } finally {
+        console.error("Failed to start checkout:", error);
+        alert(
+          error instanceof Error
+            ? error.message
+            : "There was a problem starting checkout."
+        );
         setLoadingCheckoutBtn(false);
       }
     } else {
