@@ -75,6 +75,7 @@ export default function CourseCardComponent({
               {course.videos.length}{" "}
               {course.videos.length == 1 ? "Video Lesson" : "Video Lessons"}
             </small>
+            <h5 className="font-bold text-large capitalize"><small>Level:</small> {course.url}</h5>
             {course.price ? (
               <h4 className="font-bold text-large">
                 <span className="line-through text-base text-gray-500">

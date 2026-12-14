@@ -16,6 +16,7 @@ export default async function startCheckout(priceId: string): Promise<string> {
 
   const docRef = await addDoc(checkoutSessionRef, {
     price: priceId,
+    allow_promotion_codes: true,
     // success_url: 'https://zaurtango.com', 
     success_url: window.location.href,
     // cancel_url: 'https://zaurtango.com',

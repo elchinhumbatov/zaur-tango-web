@@ -195,6 +195,7 @@ export default function CourseComponent() {
             )}
           </div>
           <div className="mb-4">
+            <h5 className="text-large capitalize"><small>Level:</small> {courseData?.url}</h5>
             <small className="text-default-500">
               {courseData?.videos.length}{" "}
               {courseData?.videos.length == 1 ? "Video Lesson" : "Video Lessons"}
